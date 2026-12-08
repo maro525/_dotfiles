@@ -1,0 +1,21 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "allow": [
+      "command(/home/dev/.claude/scripts/herdr-agent.sh)",
+      "command(~/.claude/scripts/herdr-agent.sh)"
+    ]
+  },
+  "trustedWorkspaces": [
+    "/home/dev/src/harness",
+    "/home/dev",
+    "/home/dev/src",
+    "/home/dev/src/nanco-analytics",
+    "/home/dev/.herdr/worktrees/nanco-hp/feature-changelog-shell",
+    "/home/dev/.herdr/worktrees/nanco-next/feature-nanco-3676-mobile-help-shot-plan",
+    "/home/dev/.herdr/worktrees/nanco-next/feature-nanco-3677-mobile-app-help",
+    "/home/dev/.herdr/worktrees/nanco-hp/chore-remove-changelog-updates",
+    "/home/dev/.herdr/worktrees/nanco-hp-news/feature-updates-from-changelog"
+  ]
+}
