@@ -1,0 +1,10 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "allow": [
+      "command(/home/dev/.claude/scripts/herdr-agent.sh)",
+      "command(~/.claude/scripts/herdr-agent.sh)"
+    ]
+  }
+}
