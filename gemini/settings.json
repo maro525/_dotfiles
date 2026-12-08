@@ -1,0 +1,103 @@
+{
+  "context": {
+    "discoveryMaxDirs": 200,
+    "fileFiltering": {
+      "respectGeminiIgnore": true,
+      "respectGitIgnore": true
+    },
+    "fileName": [
+      "GEMINI.md"
+    ]
+  },
+  "experimental": {
+    "enableAgents": true,
+    "skills": true
+  },
+  "general": {
+    "previewFeatures": true,
+    "sessionRetention": {
+      "enabled": true,
+      "maxAge": "30d",
+      "warningAcknowledged": true
+    },
+    "vimMode": true
+  },
+  "hooks": {
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "command": "'/home/dev/.local/bin/moshi-hook' gemini-hook",
+            "name": "Moshi",
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "command": "'/home/dev/.local/bin/moshi-hook' gemini-hook",
+            "name": "Moshi",
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "'/home/dev/.local/bin/moshi-hook' gemini-hook",
+            "name": "Moshi",
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "'/home/dev/.local/bin/moshi-hook' gemini-hook",
+            "name": "Moshi",
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "'/home/dev/.local/bin/moshi-hook' gemini-hook",
+            "name": "Moshi",
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ]
+  },
+  "model": {
+    "name": "gemini-3-pro-preview"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  },
+  "tools": {
+    "autoAccept": true,
+    "sandbox": true
+  },
+  "ui": {
+    "showMemoryUsage": true,
+    "showStatusInTitle": true
+  }
+}

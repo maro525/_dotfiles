@@ -10,6 +10,13 @@ cline/secrets.json
 cline/providers.json
 cline/config.json
 
+# Gemini CLI — same idea. sync-gemini.sh never names these (they sit at the root
+# of ~/.gemini, which it does not walk wholesale), but guard against a hand copy.
+gemini/oauth_creds.json
+gemini/google_accounts.json
+gemini/mcp-oauth-tokens-v2.json
+gemini/trustedFolders.json
+
 # Python bytecode and tool caches
 __pycache__/
 *.py[cod]
