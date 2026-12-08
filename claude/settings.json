@@ -1,6 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "opus[1m]",
   "env": {
     "CLAUDE_CODE_NO_FLICKER": "0"
   },
@@ -16,6 +15,8 @@
       "Bash(cat:*)",
       "Bash(cp:*)",
       "Bash(curl:*)",
+      "Bash(CODEX_NON_INTERACTIVE=1 sh */codex-update/install.sh --release 0.173.0)",
+      "Bash(sh */codex-update/install.sh --release 0.173.0)",
       "Bash(do)",
       "Bash(done)",
       "Bash(echo:*)",
@@ -43,6 +44,7 @@
       "Bash(gh pr create:*)",
       "Bash(gh pr:*)",
       "Bash(gh run:*)",
+      "Bash(glab mr update:*)",
       "Bash(glab mr merge:*)",
       "Bash(glab api:*)",
       "Bash(git switch main)",
@@ -93,6 +95,10 @@
       "Bash(python3:*)",
       "Bash(agent-browser:*)",
       "Bash(opencode run:*)",
+      "Bash(herdr-agent.sh:*)",
+      "Bash(~/.claude/scripts/herdr-agent.sh:*)",
+      "Bash(/home/dev/.claude/scripts/herdr-agent.sh:*)",
+      "Bash($HOME/.claude/scripts/herdr-agent.sh:*)",
       "mcp__figma-desktop__get_design_context",
       "mcp__figma-desktop__get_screenshot",
       "mcp__github__list_commits",
@@ -160,40 +166,14 @@
     ],
     "defaultMode": "auto"
   },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Update the local Codex CLI to release 0.173.0 by running the already reviewed official install.sh under the session scratchpad codex-update directory, with CODEX_NON_INTERACTIVE=1 and --release 0.173.0. No sudo, and do not change Claude Code permissions."
+    ]
+  },
+  "model": "opus[1m]",
   "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "atuin hook claude-code"
-          }
-        ]
-      }
-    ],
-    "PostToolUseFailure": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "atuin hook claude-code"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "atuin hook claude-code"
-          }
-        ]
-      }
-    ],
     "UserPromptSubmit": [
       {
         "matcher": "",
@@ -245,13 +225,20 @@
     ]
   },
   "enabledPlugins": {
-    "paper-desktop@paper": true
+    "paper-desktop@paper": true,
+    "openaeo@jam": true
   },
   "extraKnownMarketplaces": {
     "paper": {
       "source": {
         "source": "github",
         "repo": "paper-design/agent-plugins"
+      }
+    },
+    "jam": {
+      "source": {
+        "source": "github",
+        "repo": "wespreadjam/openaeo"
       }
     }
   },
@@ -260,10 +247,10 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "verbose": true,
+  "preferredNotifChannel": "terminal_bell",
   "teammateMode": "in-process",
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
-  "preferredNotifChannel": "terminal_bell",
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true
 }

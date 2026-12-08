@@ -16,7 +16,7 @@ sync_common::show_header "$(basename "$0")"
 # Cloudflare plugin skills are vendor content — see SYNC_COMMON_CLOUDFLARE_SKILLS.
 # skills/synced/ is managed by Claude Code itself (Anthropic-provided skills
 # synced from the claude.ai account, re-created on every launch), so it is not
-# personal config either. herdr-boss is placed by the external workflow repo
+# personal config either. manager is placed by the external workflow repo
 # (like EXTERNAL_COMMANDS below), so it is excluded by name too.
 #
 # yomiyasu is a git clone: ~/.claude/skills/yomiyasu is a symlink to
@@ -24,7 +24,7 @@ sync_common::show_header "$(basename "$0")"
 # owned by that repository — update with `git -C ~/src/yomiyasu pull` — so this
 # repo must not keep a copy. The walk below does not follow the symlink either
 # way; the name is listed so the intent is explicit.
-EXTERNAL_SKILLS=(herdr-boss yomiyasu)
+EXTERNAL_SKILLS=(manager yomiyasu)
 SKILL_EXCLUDES=("${SYNC_COMMON_CLOUDFLARE_SKILLS[@]}" synced "${EXTERNAL_SKILLS[@]}")
 
 # Files that external workflow repositories place in ~/.claude (the /orchestrate
